@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agentic Automation Studio</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark">A</div>
+          <div>
+            <strong>Agentic Studio</strong>
+            <span>Automation OS</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item active" type="button">Build</button>
+          <button class="nav-item" type="button">Deploy</button>
+          <button class="nav-item" type="button">Review</button>
+        </nav>
+
+        <div class="engine-card">
+          <div class="engine-row">
+            <span id="engineDot" class="dot"></span>
+            <div>
+              <strong id="engineTitle">Engine unknown</strong>
+              <p id="engineMeta">Run a connection check</p>
+            </div>
+          </div>
+          <button id="checkBtn" type="button">Check engine</button>
+        </div>
+      </aside>
+
+      <section class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Agentic workflow builder</p>
+            <h1>Describe the outcome. The agent designs the automation.</h1>
+          </div>
+          <div class="top-actions">
+            <a href="http://localhost:5678" target="_blank" rel="noreferrer">Engine</a>
+            <button id="copyBtn" type="button">Copy JSON</button>
+            <button id="downloadBtn" type="button">Download</button>
+          </div>
+        </header>
+
+        <section class="console">
+          <div class="prompt-box">
+            <label for="prompt">Command</label>
+            <textarea id="prompt" spellcheck="true">When I submit a lead form, qualify the lead, save the lead to Google Sheets, send a Slack alert to sales, and email the lead a thank you message.</textarea>
+            <div class="command-actions">
+              <button id="agentBuildBtn" class="primary" type="button">Build with agent</button>
+              <button id="importBtn" type="button">Push to engine</button>
+            </div>
+            <p id="status" class="status">Ready.</p>
+          </div>
+
+          <div class="settings-strip">
+            <label>
+              Provider
+              <select id="provider">
+                <option value="openai">OpenAI</option>
+                <option value="grok">Grok / xAI</option>
+                <option value="groq">Groq</option>
+                <option value="custom">Custom</option>
+              </select>
+            </label>
+            <label>
+              API key
+              <input id="apiKey" type="password" autocomplete="off" placeholder="LLM API key">
+            </label>
+            <label>
+              Model
+              <input id="model" type="text" value="gpt-4.1-mini">
+            </label>
+            <label>
+              Base URL
+              <input id="baseUrl" type="text" value="https://api.openai.com/v1">
+            </label>
+            <label>
+              Engine URL
+              <input id="n8nUrl" type="text" value="http://localhost:5678">
+            </label>
+            <label>
+              Engine API key
+              <input id="n8nApiKey" type="password" autocomplete="off" placeholder="n8n API key">
+            </label>
+          </div>
+        </section>
+
+        <section class="dashboard">
+          <section class="panel plan-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Agent plan</p>
+                <h2 id="planGoal">No plan yet</h2>
+              </div>
+              <span id="planSource">idle</span>
+            </div>
+            <div class="summary-grid">
+              <div>
+                <span>Trigger</span>
+                <strong id="planTrigger">-</strong>
+              </div>
+              <div>
+                <span>Nodes</span>
+                <strong id="nodeCount">0</strong>
+              </div>
+              <div>
+                <span>Credentials</span>
+                <strong id="credentialCount">0</strong>
+              </div>
+            </div>
+            <div id="agentSteps" class="agent-steps"></div>
+          </section>
+
+          <section class="panel graph-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Workflow map</p>
+                <h2 id="workflowName">No workflow built</h2>
+              </div>
+            </div>
+            <div id="flow" class="flow"></div>
+          </section>
+
+          <section class="panel deploy-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Deployment</p>
+                <h2>Engine handoff</h2>
+              </div>
+            </div>
+            <div class="timeline" aria-live="polite">
+              <div class="timeline-item" id="stepGenerate"><span></span><p>Agent design</p></div>
+              <div class="timeline-item" id="stepValidate"><span></span><p>Workflow validation</p></div>
+              <div class="timeline-item" id="stepImport"><span></span><p>Engine push</p></div>
+              <div class="timeline-item" id="stepReview"><span></span><p>Credential review</p></div>
+            </div>
+            <div id="reminders" class="reminders"></div>
+          </section>
+
+          <section class="panel json-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Workflow JSON</p>
+                <h2>Engine payload</h2>
+              </div>
+            </div>
+            <pre id="jsonPreview">{}</pre>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

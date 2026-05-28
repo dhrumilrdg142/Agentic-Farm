@@ -1,0 +1,14 @@
+{
+  "name": "agentic-studia",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Agentic automation studio using n8n as the local workflow engine.",
+  "scripts": {
+    "start": "n8n start",
+    "start:tunnel": "n8n start --tunnel",
+    "app": "npm --prefix custom/ai-workflow-builder run start",
+    "docker:up": "docker compose up -d",
+    "docker:logs": "docker compose logs -f n8n",
+    "docker:down": "docker compose down"
+  }
+}

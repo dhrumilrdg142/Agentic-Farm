@@ -1,0 +1,13 @@
+{
+  "name": "agentic-automation-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Agentic automation product using n8n as the workflow engine.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
